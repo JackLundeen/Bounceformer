@@ -29,8 +29,8 @@ func lostLife():
 			for Skeleton in Skeletons.get_children():
 				Skeleton.global_position.x = Skeleton.startX
 				Skeleton.global_position.y = Skeleton.startY
-				Main.Live -= 1
-				print(Main.Live)
+			Main.Live -= 1
+			print(Main.Live)
 			if Main.Live == 2:
 				heart1.texture = load('res://Images/GUI/Heart Containers/Empty Heart.png')
 				heart2.texture = load('res://Images/GUI/Heart Containers/Full Heart.png')

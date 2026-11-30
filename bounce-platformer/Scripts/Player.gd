@@ -10,6 +10,10 @@ const JUMP_VELOCITY = -400
 @onready var bullets = $'../Bullets' 
 @onready var gun = $'../Player/Gun'
 
+func _ready() -> void:
+	var startX = global_position.x
+	var startY = global_position.y
+
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		var Bullet = bullet.instantiate()
