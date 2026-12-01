@@ -3,12 +3,16 @@ extends CharacterBody2D
 var startX = global_position.x
 var startY = global_position.y
 const SPEED = 200.0
-const JUMP_VELOCITY = -350
+const JUMP_VELOCITY = -400
 
 @onready var bullet = preload('res://Scenes/bullet.tscn')
 @onready var lives = $'../Lives'
 @onready var bullets = $'../Bullets' 
 @onready var gun = $'../Player/Gun'
+
+func _ready() -> void:
+	startX = global_position.x
+	startY = global_position.y
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):

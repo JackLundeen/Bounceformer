@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b8d4me1hy7uxd"]
+
+[ext_resource type="Script" uid="uid://hce04g5gqa7h" path="res://Scripts/skeleton.gd" id="1_81u3t"]
+[ext_resource type="Texture2D" uid="uid://cn2dsqj5ch6a3" path="res://Images/Enemies/Skeleton/skeleton_left1.png" id="2_vd5x3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffujx"]
+size = Vector2(30, 53)
+
+[node name="Skeleton" type="CharacterBody2D" unique_id=395731920]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_81u3t")
+
+[node name="RayCast2DL" type="RayCast2D" parent="." unique_id=1540547547]
+target_position = Vector2(56, 37)
+
+[node name="RayCast2DR" type="RayCast2D" parent="." unique_id=396317973]
+position = Vector2(-1, -1)
+target_position = Vector2(-62, 39)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=856664902]
+position = Vector2(-1, -1.5)
+shape = SubResource("RectangleShape2D_ffujx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1382174704]
+texture = ExtResource("2_vd5x3")

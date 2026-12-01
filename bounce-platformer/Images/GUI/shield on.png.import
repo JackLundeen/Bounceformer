@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhw4oybppccdx"
-path="res://.godot/imported/Background5.png-37cd8a840312d4fde2566c4caedcf37d.ctex"
+uid="uid://6lxecjqtgn8d"
+path="res://.godot/imported/shield on.png-e6b54d08e6d5e634b9471e7b47e1f21b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/Backgrounds/Background5.png"
-dest_files=["res://.godot/imported/Background5.png-37cd8a840312d4fde2566c4caedcf37d.ctex"]
+source_file="res://Images/GUI/shield on.png"
+dest_files=["res://.godot/imported/shield on.png-e6b54d08e6d5e634b9471e7b47e1f21b.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cclsrki2m4jab"
-path="res://.godot/imported/SpeedRun On.png-9f2a338b3ed7164baf71e33cb6090e3a.ctex"
+uid="uid://bgtmwi4wj0hra"
+path="res://.godot/imported/Lich-Sheet.png-439dcc714a5c18772dfeb871f878e55d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/GUI/Speed Run Button/SpeedRun On.png"
-dest_files=["res://.godot/imported/SpeedRun On.png-9f2a338b3ed7164baf71e33cb6090e3a.ctex"]
+source_file="res://Images/Enemies/Lich/Lich-Sheet.png"
+dest_files=["res://.godot/imported/Lich-Sheet.png-439dcc714a5c18772dfeb871f878e55d.ctex"]
 
 [params]
 

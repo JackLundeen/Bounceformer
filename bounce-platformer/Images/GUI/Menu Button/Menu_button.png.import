@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1dyssfryal6o"
-path="res://.godot/imported/play_again_button.png-348b722c6c324bd39b2b621c2ef38b91.ctex"
+uid="uid://uiunmqrcjf8o"
+path="res://.godot/imported/Menu_button.png-a06ca0b2016fb70b701400a5dc6506b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/GUI/Play Again Button/play_again_button.png"
-dest_files=["res://.godot/imported/play_again_button.png-348b722c6c324bd39b2b621c2ef38b91.ctex"]
+source_file="res://Images/GUI/Menu Button/Menu_button.png"
+dest_files=["res://.godot/imported/Menu_button.png-a06ca0b2016fb70b701400a5dc6506b4.ctex"]
 
 [params]
 

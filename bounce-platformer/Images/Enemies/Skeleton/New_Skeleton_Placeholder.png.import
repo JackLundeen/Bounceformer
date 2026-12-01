@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fp0qkaqp2fgo"
-path="res://.godot/imported/retry_button.png-e332de1d2345fac1de47d076e9534989.ctex"
+uid="uid://bvkb3u1qo8n50"
+path="res://.godot/imported/New_Skeleton_Placeholder.png-eb056e07acf191ecaba8c0048e5c7cd4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/GUI/Retry Button/retry_button.png"
-dest_files=["res://.godot/imported/retry_button.png-e332de1d2345fac1de47d076e9534989.ctex"]
+source_file="res://Images/Enemies/Skeleton/New_Skeleton_Placeholder.png"
+dest_files=["res://.godot/imported/New_Skeleton_Placeholder.png-eb056e07acf191ecaba8c0048e5c7cd4.ctex"]
 
 [params]
 

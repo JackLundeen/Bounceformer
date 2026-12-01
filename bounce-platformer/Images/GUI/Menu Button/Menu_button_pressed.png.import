@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2a2o7qtfshux"
-path="res://.godot/imported/retry_button_pressed.png-2ac198d9c0bd3803793704c40fa86dfc.ctex"
+uid="uid://c6u5rieth7g8w"
+path="res://.godot/imported/Menu_button_pressed.png-0b28ded449fa3bc73cfab368a936ba02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/GUI/Retry Button/retry_button_pressed.png"
-dest_files=["res://.godot/imported/retry_button_pressed.png-2ac198d9c0bd3803793704c40fa86dfc.ctex"]
+source_file="res://Images/GUI/Menu Button/Menu_button_pressed.png"
+dest_files=["res://.godot/imported/Menu_button_pressed.png-0b28ded449fa3bc73cfab368a936ba02.ctex"]
 
 [params]
 
