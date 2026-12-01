@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1dyssfryal6o"
-path="res://.godot/imported/play_again_button.png-348b722c6c324bd39b2b621c2ef38b91.ctex"
+uid="uid://c6bs8h5ya62tg"
+path="res://.godot/imported/Left Click To Shoot.png-d58f30e6a8c1d0330a8bf045a29bbdcf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/GUI/Play Again Button/play_again_button.png"
-dest_files=["res://.godot/imported/play_again_button.png-348b722c6c324bd39b2b621c2ef38b91.ctex"]
+source_file="res://Images/GUI/Left Click To Shoot.png"
+dest_files=["res://.godot/imported/Left Click To Shoot.png-d58f30e6a8c1d0330a8bf045a29bbdcf.ctex"]
 
 [params]
 

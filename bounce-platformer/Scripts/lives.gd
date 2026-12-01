@@ -49,14 +49,14 @@ func lostLife():
 			get_tree().change_scene_to_file('res://Scenes/YouLost.tscn')
 
 func addLife():
-	if Main.Lives < 3:
-		Main.Lives += 1
+	if Main.Live < 3:
+		Main.Live += 1
 		
-	if Main.Lives == 2:
+	if Main.Live == 2:
 		heart1.texture = load('res://Images/GUI/Heart Containers/Empty Heart.png')
 		heart2.texture = load('res://Images/GUI/Heart Containers/Full Heart.png')
 		heart3.texture = load('res://Images/GUI/Heart Containers/Full Heart.png')
-	elif Main.Lives == 3:
+	elif Main.Live == 3:
 		heart2.texture = load('res://Images/GUI/Heart Containers/Full Heart.png')
 		heart3.texture = load('res://Images/GUI/Heart Containers/Full Heart.png')
 		heart1.texture = load('res://Images/GUI/Heart Containers/Full Heart.png')

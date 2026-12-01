@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cclsrki2m4jab"
-path="res://.godot/imported/SpeedRun On.png-9f2a338b3ed7164baf71e33cb6090e3a.ctex"
+uid="uid://b6jmy5w7crsap"
+path="res://.godot/imported/tutorialBlue.png-785c684f68c4e0803e16581c513fece8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/GUI/Speed Run Button/SpeedRun On.png"
-dest_files=["res://.godot/imported/SpeedRun On.png-9f2a338b3ed7164baf71e33cb6090e3a.ctex"]
+source_file="res://Images/GUI/tutorialBlue.png"
+dest_files=["res://.godot/imported/tutorialBlue.png-785c684f68c4e0803e16581c513fece8.ctex"]
 
 [params]
 
