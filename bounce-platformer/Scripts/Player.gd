@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		Bullet.velocity = Vector2(Bullet.directionx, Bullet.directiony).normalized() * Bullet.speed
 
 	if global_position.x > 1024:
-		if Main.Level != 9:
+		if Main.Level != Main.maxLevels:
 			Main.Level += 1
 			get_tree().change_scene_to_file('res://Scenes/Level' + str(Main.Level) + '.tscn')
 		else:

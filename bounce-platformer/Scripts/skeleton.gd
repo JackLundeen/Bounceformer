@@ -3,6 +3,7 @@ extends CharacterBody2D
 var startX = global_position.x
 var startY = global_position.y
 const SPEED = 5.0
+const JUMP_VELOCITY = -200
 var speed = 0
 var type = 'normal'
 
@@ -23,6 +24,9 @@ func _ready():
 
 func _physics_process(delta):
 	
+	
+	if player.global_position.y > global_position.y + 10 and is_on_floor():
+		velocity.y = JUMP_VELOCITY
 	
 	if player.global_position.x < global_position.x: 
 		speed = -SPEED

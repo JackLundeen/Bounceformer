@@ -315,9 +315,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5ejff")
 }],
-"loop": 0,
+"loop": 2,
 "name": &"Summon",
-"speed": 3.0
+"speed": 10.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3gngh"]
@@ -430,7 +430,6 @@ script = ExtResource("22_yig6k")
 position = Vector2(1, 7)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"Summon"
-autoplay = "Idle"
 frame = 9
 frame_progress = 1.0
 
@@ -439,3 +438,4 @@ position = Vector2(16, 7)
 shape = SubResource("CapsuleShape2D_3gngh")
 
 [connection signal="animation_finished" from="Shield" to="Shield" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Lich/AnimatedSprite2D" to="Lich" method="_on_animated_sprite_2d_animation_finished"]
