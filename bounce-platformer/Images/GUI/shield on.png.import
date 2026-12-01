@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1dyssfryal6o"
-path="res://.godot/imported/play_again_button.png-348b722c6c324bd39b2b621c2ef38b91.ctex"
+uid="uid://6lxecjqtgn8d"
+path="res://.godot/imported/shield on.png-e6b54d08e6d5e634b9471e7b47e1f21b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/GUI/Play Again Button/play_again_button.png"
-dest_files=["res://.godot/imported/play_again_button.png-348b722c6c324bd39b2b621c2ef38b91.ctex"]
+source_file="res://Images/GUI/shield on.png"
+dest_files=["res://.godot/imported/shield on.png-e6b54d08e6d5e634b9471e7b47e1f21b.ctex"]
 
 [params]
 

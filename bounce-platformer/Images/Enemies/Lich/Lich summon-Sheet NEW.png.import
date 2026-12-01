@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tbfgoojm61n6"
-path="res://.godot/imported/Background2.png-525df770e462e599bfd9ccbd34bbfee2.ctex"
+uid="uid://br4qxpk7v4ew5"
+path="res://.godot/imported/Lich summon-Sheet NEW.png-5c1f6d10464ff2e01f8b05f2e25846f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/Backgrounds/Background2.png"
-dest_files=["res://.godot/imported/Background2.png-525df770e462e599bfd9ccbd34bbfee2.ctex"]
+source_file="res://Images/Enemies/Lich/Lich summon-Sheet NEW.png"
+dest_files=["res://.godot/imported/Lich summon-Sheet NEW.png-5c1f6d10464ff2e01f8b05f2e25846f4.ctex"]
 
 [params]
 
