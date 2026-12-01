@@ -315,7 +315,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5ejff")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"Summon",
 "speed": 10.0
 }]

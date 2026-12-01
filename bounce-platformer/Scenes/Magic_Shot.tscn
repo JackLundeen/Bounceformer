@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c0iw8po5b8yvb"]
+
+[ext_resource type="Script" uid="uid://g8vvrcvqk31w" path="res://Scenes/magic_shot.gd" id="1_o3haq"]
+[ext_resource type="Texture2D" uid="uid://cfyjj5g4u3kcd" path="res://Images/Enemies/Lich/magic shot-Sheet.png" id="1_w4i7r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3haq"]
+atlas = ExtResource("1_w4i7r")
+region = Rect2(0, 0, 16, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omqpx"]
+atlas = ExtResource("1_w4i7r")
+region = Rect2(16, 0, 16, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1lpt"]
+atlas = ExtResource("1_w4i7r")
+region = Rect2(32, 0, 16, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yx24e"]
+atlas = ExtResource("1_w4i7r")
+region = Rect2(48, 0, 16, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbg87"]
+atlas = ExtResource("1_w4i7r")
+region = Rect2(64, 0, 16, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3haq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omqpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1lpt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yx24e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbg87")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 3.9999998
+height = 11.077504
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=930072152]
+rotation = -3.7222922
+script = ExtResource("1_o3haq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1039797156]
+position = Vector2(2.5082371, 1.6458268)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.3962123
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1551599428]
+rotation = 2.1518524
+shape = SubResource("CapsuleShape2D_g4v7s")
