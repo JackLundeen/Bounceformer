@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0iw8po5b8yvb"]
 
-[ext_resource type="Script" uid="uid://g8vvrcvqk31w" path="res://Scenes/magic_shot.gd" id="1_o3haq"]
+[ext_resource type="Script" uid="uid://g8vvrcvqk31w" path="res://Scripts/magic_shot.gd" id="1_o3haq"]
 [ext_resource type="Texture2D" uid="uid://cfyjj5g4u3kcd" path="res://Images/Enemies/Lich/magic shot-Sheet.png" id="1_w4i7r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o3haq"]
@@ -46,12 +46,13 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
-radius = 3.9999998
-height = 11.077504
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o3haq"]
+size = Vector2(12, 7.5)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=930072152]
 rotation = -3.7222922
+collision_layer = 7
+collision_mask = 7
 script = ExtResource("1_o3haq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1039797156]
@@ -59,6 +60,5 @@ position = Vector2(2.5082371, 1.6458268)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 frame_progress = 0.3962123
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1551599428]
-rotation = 2.1518524
-shape = SubResource("CapsuleShape2D_g4v7s")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=100091715]
+shape = SubResource("RectangleShape2D_o3haq")

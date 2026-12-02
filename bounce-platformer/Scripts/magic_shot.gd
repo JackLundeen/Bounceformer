@@ -16,16 +16,17 @@ func _ready() -> void:
 	remove_collision_exception_with(player)
 	
 func _physics_process(delta):
-	if bounces != 1:
-		rotation = velocity.angle()
-	else:
-		queue_free()
+	rotation = velocity.angle()
 	var collision = move_and_collide(velocity * delta)
 	if collision:
-		velocity = velocity.bounce(collision.get_normal())
-		print(collision.get_collider())
-		if collision.get_collider() == player and damage == true:
-			lives.lostLife()
+		if bounces != 1:
+			velocity = velocity.bounce(collision.get_normal())
+			print(collision.get_collider())
+			bounces -= 1
+			if collision.get_collider() == player and damage == true:
+				lives.lostLife()
+		else:
+			queue_free()
 
 
 		
