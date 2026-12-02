@@ -28,7 +28,7 @@ func _physics_process(delta):
 		global_position.x = startX
 		global_position.y = startY 
 	
-	if player.global_position.y > global_position.y + 10 and is_on_floor():
+	if player.global_position.y < global_position.y - 25 and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 	
 	if player.global_position.x < global_position.x: 

@@ -21,7 +21,6 @@ func _physics_process(delta):
 	if collision:
 		if bounces != 1:
 			velocity = velocity.bounce(collision.get_normal())
-			print(collision.get_collider())
 			bounces -= 1
 			if collision.get_collider() == player and damage == true:
 				lives.lostLife()
