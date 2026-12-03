@@ -16,8 +16,8 @@ scale = Vector2(4.029412, 4.0078125)
 texture = ExtResource("1_wpycq")
 
 [node name="GameWon" type="Sprite2D" parent="." unique_id=1378337520]
-position = Vector2(579, 66.00012)
-scale = Vector2(4.8137255, 4.813726)
+position = Vector2(584, 425)
+scale = Vector2(14.426863, 14.426864)
 texture = ExtResource("2_3pahf")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=279601938]
