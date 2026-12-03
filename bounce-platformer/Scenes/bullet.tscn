@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bsygsr5br4kbq" path="res://Scripts/bullet.gd" id="1_oduel"]
 [ext_resource type="Texture2D" uid="uid://dy1lj043hv7a1" path="res://Images/Misc/bullet.png" id="2_oduel"]
+[ext_resource type="AudioStream" uid="uid://6jc5mr7esxdn" path="res://Sounds/Bounce.wav" id="3_ycag2"]
+[ext_resource type="AudioStream" uid="uid://d3l7i6edtl6gf" path="res://Sounds/Shoot.wav" id="4_6afsh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(12, 7.5)
@@ -18,3 +20,10 @@ texture = ExtResource("2_oduel")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=430421857]
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="bounce" type="AudioStreamPlayer2D" parent="." unique_id=1552113095]
+stream = ExtResource("3_ycag2")
+
+[node name="shoot" type="AudioStreamPlayer2D" parent="." unique_id=67622730]
+stream = ExtResource("4_6afsh")
+volume_db = 2.005
