@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg6duwow442yk"
-path="res://.godot/imported/pixil-frame-0 (4).png-309f2219ab5890473df7a0fa776bcd18.ctex"
+uid="uid://xqktskoe8675"
+path="res://.godot/imported/410 heath.png-2ff09e431f5bd81f46678a0f730031ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/Backgrounds/pixil-frame-0 (4).png"
-dest_files=["res://.godot/imported/pixil-frame-0 (4).png-309f2219ab5890473df7a0fa776bcd18.ctex"]
+source_file="res://Images/GUI/Boss heath/410 heath.png"
+dest_files=["res://.godot/imported/410 heath.png-2ff09e431f5bd81f46678a0f730031ae.ctex"]
 
 [params]
 

@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var player = $'../../Player'
 @onready var lives = $'../../Lives'
 @onready var Skeletons = $'../../Skeletons'
+@onready var Lich = $'../../Lich'
 
 var speed = 300
 var directionx = 0
@@ -20,9 +21,12 @@ func _physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
 	if collision:
 		velocity = velocity.bounce(collision.get_normal())
-		print(collision.get_collider())
 		if collision.get_collider() == player and damage == true:
 			lives.lostLife()
+		elif collision.get_collider() == Lich:
+			if Main.LichWeak == true:
+				Lich.checkweak()
+				Lich.lives -= 2
 		for Skeleton in Skeletons.get_children():
 			if collision.get_collider() == Skeleton:
 				if Skeleton.type == 'heart':

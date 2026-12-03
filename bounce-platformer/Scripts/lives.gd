@@ -16,8 +16,6 @@ func _ready():
 		heart2.texture = load('res://Images/GUI/Heart Containers/Empty Heart.png')
 		heart1.texture = load('res://Images/GUI/Heart Containers/Empty Heart.png')
 
-func _physics_process(delta: float) -> void:
-	print(canlooselife)
 
 func lostLife():
 	if canlooselife == true:
@@ -29,8 +27,9 @@ func lostLife():
 			for Skeleton in Skeletons.get_children():
 				Skeleton.global_position.x = Skeleton.startX
 				Skeleton.global_position.y = Skeleton.startY
+				if Main.Level == 10:
+					Skeleton.die()
 			Main.Live -= 1
-			print(Main.Live)
 			if Main.Live == 2:
 				heart1.texture = load('res://Images/GUI/Heart Containers/Empty Heart.png')
 				heart2.texture = load('res://Images/GUI/Heart Containers/Full Heart.png')

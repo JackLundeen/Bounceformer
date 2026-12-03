@@ -297,7 +297,7 @@ animation = &"Grow"
 autoplay = "Grow"
 
 [node name="StandHere" type="Sprite2D" parent="Skeletons/Skeleton" unique_id=1960200932]
-position = Vector2(31, 81)
+position = Vector2(31, 137)
 texture = ExtResource("13_8wk15")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=898349332]
