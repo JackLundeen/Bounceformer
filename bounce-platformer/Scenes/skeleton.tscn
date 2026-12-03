@@ -1,10 +1,119 @@
 [gd_scene format=3 uid="uid://b8d4me1hy7uxd"]
 
-[ext_resource type="Script" uid="uid://hce04g5gqa7h" path="res://Scripts/skeleton.gd" id="1_81u3t"]
+[ext_resource type="Script" uid="uid://d14souha8kfa5" path="res://Scripts/skeletonB.gd" id="1_81u3t"]
 [ext_resource type="Texture2D" uid="uid://cn2dsqj5ch6a3" path="res://Images/Enemies/Skeleton/skeleton_left1.png" id="2_vd5x3"]
+[ext_resource type="Script" uid="uid://cnh8smulfyyvy" path="res://Scripts/bomb.gd" id="3_pegji"]
+[ext_resource type="Texture2D" uid="uid://drqdg2rgdhhic" path="res://Images/Misc/Explosion.png" id="4_5abox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ffujx"]
 size = Vector2(30, 53)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 38.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8sxu"]
+atlas = ExtResource("4_5abox")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks230"]
+atlas = ExtResource("4_5abox")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shq1q"]
+atlas = ExtResource("4_5abox")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbfmp"]
+atlas = ExtResource("4_5abox")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1wii"]
+atlas = ExtResource("4_5abox")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lw4xn"]
+atlas = ExtResource("4_5abox")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pegji"]
+atlas = ExtResource("4_5abox")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5abox"]
+atlas = ExtResource("4_5abox")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clg8n"]
+atlas = ExtResource("4_5abox")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxjam"]
+atlas = ExtResource("4_5abox")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4moy"]
+atlas = ExtResource("4_5abox")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdwqs"]
+atlas = ExtResource("4_5abox")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6q7w"]
+atlas = ExtResource("4_5abox")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8sxu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks230")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shq1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbfmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1wii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lw4xn")
+}],
+"loop": 0,
+"name": &"bomb",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pegji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5abox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clg8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxjam")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4moy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdwqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6q7w")
+}],
+"loop": 0,
+"name": &"done",
+"speed": 20.0
+}]
 
 [node name="Skeleton" type="CharacterBody2D" unique_id=395731920]
 collision_layer = 3
@@ -25,3 +134,16 @@ shape = SubResource("RectangleShape2D_ffujx")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1382174704]
 texture = ExtResource("2_vd5x3")
+
+[node name="bomb" type="CollisionShape2D" parent="." unique_id=1605617713]
+shape = SubResource("CircleShape2D_yf5fn")
+script = ExtResource("3_pegji")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="bomb" unique_id=453464649]
+scale = Vector2(1.625, 1.625)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"done"
+frame = 6
+frame_progress = 1.0
+
+[connection signal="animation_finished" from="bomb/AnimatedSprite2D" to="bomb" method="_on_animated_sprite_2d_animation_finished"]

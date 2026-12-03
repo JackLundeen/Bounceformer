@@ -27,6 +27,8 @@ func lostLife():
 			for Skeleton in Skeletons.get_children():
 				Skeleton.global_position.x = Skeleton.startX
 				Skeleton.global_position.y = Skeleton.startY
+				if Main.Level == 10:
+					Skeleton.die()
 			Main.Live -= 1
 			if Main.Live == 2:
 				heart1.texture = load('res://Images/GUI/Heart Containers/Empty Heart.png')

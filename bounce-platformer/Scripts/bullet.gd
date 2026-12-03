@@ -25,6 +25,7 @@ func _physics_process(delta):
 			lives.lostLife()
 		elif collision.get_collider() == Lich:
 			if Main.LichWeak == true:
+				Lich.checkweak()
 				Lich.lives -= 2
 		for Skeleton in Skeletons.get_children():
 			if collision.get_collider() == Skeleton:

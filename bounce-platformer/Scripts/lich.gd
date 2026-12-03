@@ -7,12 +7,10 @@ extends StaticBody2D
 @onready var bullets = $'../Bullets' 
 
 var weakstartlives = 0
-var lives = 2
+var lives = 10
 
 func _physics_process(_delta: float) -> void:
-	checkweak()
 	dead()
-	print(lives)
 
 func _ready() -> void:
 	boss()
@@ -25,7 +23,6 @@ func boss():
 			pass
 		else:
 			r = randi_range(1, 5)
-			print(r)
 			if r == 1 or r == 2:
 				summon()
 			elif r == 3 or r == 4:
@@ -41,12 +38,23 @@ func summon():
 	await get_tree().create_timer(0.25).timeout
 	var Skeleton = Skeletons.instantiate()
 	SkeletonGroup.add_child(Skeleton)
-	Skeleton.startX = global_position.x - randi_range(10, 30)
+	Skeleton.startX = global_position.x - 50
 	Skeleton.startY = global_position.y
+	await get_tree().create_timer(0.1).timeout
 	var Skeleton2 = Skeletons.instantiate()
 	SkeletonGroup.add_child(Skeleton2)
-	Skeleton2.startX = global_position.x - randi_range(10, 30)
+	Skeleton2.startX = global_position.x - 50
 	Skeleton2.startY = global_position.y
+	await get_tree().create_timer(0.1).timeout
+	var Skeleton3 = Skeletons.instantiate()
+	SkeletonGroup.add_child(Skeleton3)
+	Skeleton3.startX = global_position.x - 50
+	Skeleton3.startY = global_position.y
+	await get_tree().create_timer(0.1).timeout
+	var Skeleton4 = Skeletons.instantiate()
+	SkeletonGroup.add_child(Skeleton4)
+	Skeleton4.startX = global_position.x - 50
+	Skeleton4.startY = global_position.y
 
 func shoot():
 	animations.play('Attack')
@@ -99,9 +107,8 @@ func startweak():
 	Main.LichWeak = true
 
 func checkweak():
-	if Main.LichWeak == true and weakstartlives != lives:
-		animations.play('Idle')
-		Main.LichWeak = false
+	animations.play('Idle')
+	Main.LichWeak = false
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	animations.play('Idle')

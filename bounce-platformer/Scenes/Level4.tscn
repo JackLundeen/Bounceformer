@@ -201,7 +201,7 @@ shape = SubResource("RectangleShape2D_ffujx")
 texture = ExtResource("6_4upjg")
 
 [node name="Skeleton2" type="CharacterBody2D" parent="Skeletons" unique_id=86205782]
-position = Vector2(208, 836)
+position = Vector2(175, 614)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_uw8xp")
