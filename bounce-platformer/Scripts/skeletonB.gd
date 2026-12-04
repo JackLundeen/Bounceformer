@@ -14,6 +14,7 @@ var type = 'normal'
 @onready var RayL = $'RayCast2DL'
 @onready var map = $'../../TileMapLayer'
 @onready var sprite = $'Sprite2D'
+@onready var summon: AudioStreamPlayer2D = $Summon
 
 func _ready():
 	if sprite.texture == load('res://Images/Enemies/Skeleton/skeleton_left1.png'):
@@ -22,6 +23,7 @@ func _ready():
 		type = 'heart'
 	global_position.x = startX
 	global_position.y = startY 
+	summon.play()
 
 func _physics_process(delta):
 	if bomb.exploding == true and bomb.e == false:

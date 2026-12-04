@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://uiunmqrcjf8o" path="res://Images/GUI/Menu Button/Menu_button.png" id="3_tcyly"]
 [ext_resource type="Texture2D" uid="uid://c6u5rieth7g8w" path="res://Images/GUI/Menu Button/Menu_button_pressed.png" id="4_iwqgb"]
 [ext_resource type="Script" uid="uid://bc2us2t1qd4ki" path="res://Scripts/Menu_button.gd" id="5_ixhko"]
+[ext_resource type="AudioStream" uid="uid://dqgkafgb1kr08" path="res://Sounds/died.wav" id="6_iwqgb"]
+[ext_resource type="AudioStream" uid="uid://dqr7ydhwajqgf" path="res://Sounds/Button.wav" id="7_ixhko"]
 
 [node name="Youlost" type="Control" unique_id=1837982772]
 layout_mode = 3
@@ -29,5 +31,13 @@ offset_bottom = 1017.0
 texture_normal = ExtResource("3_tcyly")
 texture_pressed = ExtResource("4_iwqgb")
 script = ExtResource("5_ixhko")
+
+[node name="Died" type="AudioStreamPlayer2D" parent="TextureButton" unique_id=97404220]
+stream = ExtResource("6_iwqgb")
+volume_db = -2.736
+
+[node name="button" type="AudioStreamPlayer2D" parent="TextureButton" unique_id=1462227139]
+stream = ExtResource("7_ixhko")
+volume_db = 2.737
 
 [connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_pressed"]

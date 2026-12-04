@@ -2,6 +2,7 @@ extends CollisionShape2D
 
 @onready var animation = $AnimatedSprite2D
 @onready var group = $'../../../Skeletons'
+@onready var explosion: AudioStreamPlayer2D = $Explosion
 
 var exploding = false
 var e = false
@@ -24,6 +25,7 @@ func _physics_process(_delta: float) -> void:
 			i.JUMP_VELOCITY = -400
 			await get_tree().create_timer(randi_range(2,5)).timeout
 			animation.play('bomb')
+			explosion.play()
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
