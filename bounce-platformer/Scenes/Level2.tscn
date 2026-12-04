@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://svj5an7yjeb1" path="res://Images/GUI/Heart Containers/Full Heart.png" id="6_8wk15"]
 [ext_resource type="Texture2D" uid="uid://d2vj76ryhekup" path="res://Images/Knight player images/knight_gun.png" id="6_bgqvi"]
 [ext_resource type="Script" uid="uid://hce04g5gqa7h" path="res://Scripts/skeleton.gd" id="7_bgqvi"]
-[ext_resource type="Texture2D" uid="uid://cn2dsqj5ch6a3" path="res://Images/Enemies/Skeleton/skeleton_left1.png" id="8_6cjmx"]
 [ext_resource type="Texture2D" uid="uid://dd35nf55cyg1l" path="res://Images/Tiles/base_tile.png" id="9_s6bta"]
 [ext_resource type="Texture2D" uid="uid://bxnr4d25dqkur" path="res://Images/Tiles/base_tile_stairs.png" id="10_lt7tp"]
 [ext_resource type="Texture2D" uid="uid://b1gq2uak0ske1" path="res://Images/Tiles/cracked_tile.png" id="11_ibolw"]
@@ -22,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://b4j1fi2iwj4yu" path="res://Images/Tiles/mossy_tile.png" id="13_0way5"]
 [ext_resource type="Texture2D" uid="uid://cl8e84lw20mya" path="res://Images/GUI/StandHere.png" id="13_8wk15"]
 [ext_resource type="Texture2D" uid="uid://do6qn67jjskfr" path="res://Images/Tiles/mossy_tile_stairs.png" id="14_cw30w"]
+[ext_resource type="Texture2D" uid="uid://tq77u2ebi3sa" path="res://Images/Enemies/Skeleton/skeleton-Sheet.png" id="14_ie22q"]
 [ext_resource type="Script" uid="uid://c3rbeyqi8vqjv" path="res://Scripts/block move.gd" id="20_lt7tp"]
 [ext_resource type="Texture2D" uid="uid://bf46ji15ksi0v" path="res://Images/Misc/Block.png" id="21_ibolw"]
 [ext_resource type="Script" uid="uid://cho51j1r5c8lx" path="res://Scripts/blockring.gd" id="22_6skh4"]
@@ -71,7 +71,41 @@ animations = [{
 size = Vector2(28, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uxnm3"]
-size = Vector2(30, 53)
+size = Vector2(37, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa3vx"]
+atlas = ExtResource("14_ie22q")
+region = Rect2(0, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sruox"]
+atlas = ExtResource("14_ie22q")
+region = Rect2(36, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hygi"]
+atlas = ExtResource("14_ie22q")
+region = Rect2(72, 0, 36, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dgfc6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa3vx")
+}],
+"loop": 0,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sruox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hygi")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhaf5"]
 atlas = ExtResource("12_utdxf")
@@ -275,7 +309,7 @@ volume_db = 8.748
 [node name="Skeletons" type="Node2D" parent="." unique_id=357679309]
 
 [node name="Skeleton" type="CharacterBody2D" parent="Skeletons" unique_id=326427336]
-position = Vector2(218, 360)
+position = Vector2(217, 340)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("7_bgqvi")
@@ -288,12 +322,13 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton" unique_id=487596256]
-position = Vector2(-1, -1.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton" unique_id=1183998229]
+position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_uxnm3")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton" unique_id=2093413201]
-texture = ExtResource("8_6cjmx")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton" unique_id=1662195027]
+sprite_frames = SubResource("SpriteFrames_dgfc6")
+animation = &"stand"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Skeletons/Skeleton" unique_id=2126529883]
 texture_filter = 1

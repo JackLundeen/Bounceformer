@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqykmjt7eb7pe"
-path="res://.godot/imported/heart_skeleton_left.png-ef05219fcecb75bbe6314e0e52f88c6c.ctex"
+uid="uid://bcpgtyatmgolg"
+path="res://.godot/imported/skeleton sprite sheet.png-64ee4eefa27c57284ac24b4effb0ca63.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/Enemies/Skeleton/heart_skeleton_left.png"
-dest_files=["res://.godot/imported/heart_skeleton_left.png-ef05219fcecb75bbe6314e0e52f88c6c.ctex"]
+source_file="res://Images/Enemies/Skeleton/skeleton sprite sheet.png"
+dest_files=["res://.godot/imported/skeleton sprite sheet.png-64ee4eefa27c57284ac24b4effb0ca63.ctex"]
 
 [params]
 

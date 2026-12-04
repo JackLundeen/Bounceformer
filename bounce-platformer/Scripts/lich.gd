@@ -103,16 +103,14 @@ func shoot():
 	shot7.velocity = Vector2(0.5, -0.5).normalized() * shot7.speed
 
 func startweak():
-	animations.play('weak')
+	animations.play('weakstart')
 	weakstartlives = lives
 	Main.LichWeak = true
 
 func checkweak():
-	animations.play('Idle')
 	Main.LichWeak = false
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	animations.play('Idle')
 	Main.LichWeak = false
 	
 func dead():

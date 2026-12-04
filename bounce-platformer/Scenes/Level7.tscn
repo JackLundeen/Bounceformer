@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cq56qcegmdeca" path="res://Scripts/Block.gd" id="3_a057s"]
 [ext_resource type="Script" uid="uid://u78mrscjyi7h" path="res://Scripts/Gun.gd" id="4_1a1an"]
 [ext_resource type="Script" uid="uid://hce04g5gqa7h" path="res://Scripts/skeleton.gd" id="5_kpg00"]
-[ext_resource type="Texture2D" uid="uid://cn2dsqj5ch6a3" path="res://Images/Enemies/Skeleton/skeleton_left1.png" id="6_8wrss"]
+[ext_resource type="Texture2D" uid="uid://tq77u2ebi3sa" path="res://Images/Enemies/Skeleton/skeleton-Sheet.png" id="5_laa2w"]
 [ext_resource type="Texture2D" uid="uid://dd35nf55cyg1l" path="res://Images/Tiles/base_tile.png" id="7_cxg3g"]
 [ext_resource type="Texture2D" uid="uid://bxnr4d25dqkur" path="res://Images/Tiles/base_tile_stairs.png" id="8_x7dnt"]
 [ext_resource type="Texture2D" uid="uid://b1gq2uak0ske1" path="res://Images/Tiles/cracked_tile.png" id="9_byucl"]
@@ -65,8 +65,42 @@ animations = [{
 "speed": 1.3
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffujx"]
-size = Vector2(30, 53)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wv3i"]
+size = Vector2(37, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa3vx"]
+atlas = ExtResource("5_laa2w")
+region = Rect2(0, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sruox"]
+atlas = ExtResource("5_laa2w")
+region = Rect2(36, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hygi"]
+atlas = ExtResource("5_laa2w")
+region = Rect2(72, 0, 36, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_egm7y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa3vx")
+}],
+"loop": 0,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sruox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hygi")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5aunm"]
 texture = ExtResource("7_cxg3g")
@@ -196,15 +230,17 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton8" unique_id=1616967825]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton8" unique_id=699718382]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_1wv3i")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton8" unique_id=1825103651]
-texture = ExtResource("6_8wrss")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton8" unique_id=1041849424]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_egm7y")
+animation = &"stand"
 
 [node name="Skeleton10" type="CharacterBody2D" parent="Skeletons" unique_id=1943462157]
-position = Vector2(330, 790)
+position = Vector2(329, 801)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_kpg00")
@@ -217,12 +253,14 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton10" unique_id=661040135]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton10" unique_id=1869493805]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_1wv3i")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton10" unique_id=1415692816]
-texture = ExtResource("6_8wrss")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton10" unique_id=494659048]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_egm7y")
+animation = &"stand"
 
 [node name="Skeleton14" type="CharacterBody2D" parent="Skeletons" unique_id=822925718]
 position = Vector2(401, 787)
@@ -238,15 +276,17 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton14" unique_id=1707071014]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton14" unique_id=645153071]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_1wv3i")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton14" unique_id=1154760732]
-texture = ExtResource("6_8wrss")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton14" unique_id=417683988]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_egm7y")
+animation = &"stand"
 
 [node name="Skeleton13" type="CharacterBody2D" parent="Skeletons" unique_id=2002206440]
-position = Vector2(401, 733)
+position = Vector2(401, 727)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_kpg00")
@@ -259,12 +299,14 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton13" unique_id=162583350]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton13" unique_id=420503837]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_1wv3i")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton13" unique_id=163047309]
-texture = ExtResource("6_8wrss")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton13" unique_id=170262763]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_egm7y")
+animation = &"stand"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1921770121]
 position = Vector2(-25, 3)

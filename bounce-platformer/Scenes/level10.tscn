@@ -26,9 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://bgtmwi4wj0hra" path="res://Images/Enemies/Lich/Lich-Sheet.png" id="22_70row"]
 [ext_resource type="Script" uid="uid://d1pamvqx1m6ut" path="res://Scripts/lich.gd" id="22_yig6k"]
 [ext_resource type="Texture2D" uid="uid://br4qxpk7v4ew5" path="res://Images/Enemies/Lich/Lich summon-Sheet NEW.png" id="24_yotwq"]
-[ext_resource type="Texture2D" uid="uid://b0pbet2jtig3h" path="res://Images/Enemies/Lich/Lich weak TEMP.png" id="25_bjt4c"]
 [ext_resource type="AudioStream" uid="uid://dpvnkwfjbsuw3" path="res://Sounds/Block.wav" id="25_vo2c4"]
 [ext_resource type="Texture2D" uid="uid://rd5tj7o3nyp" path="res://Images/GUI/Boss heath/1010heath.png" id="25_yotwq"]
+[ext_resource type="Texture2D" uid="uid://bbbinwqxkj3qi" path="res://Images/Enemies/Lich/lich vulnurable-Sheet.png" id="29_vo2c4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_06um6"]
 texture = ExtResource("2_70row")
@@ -237,7 +237,23 @@ atlas = ExtResource("24_yotwq")
 region = Rect2(1404, 0, 156, 206)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rjdm8"]
-atlas = ExtResource("25_bjt4c")
+atlas = ExtResource("29_vo2c4")
+region = Rect2(624, 0, 156, 206)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebunw"]
+atlas = ExtResource("29_vo2c4")
+region = Rect2(468, 0, 156, 206)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dxdc"]
+atlas = ExtResource("29_vo2c4")
+region = Rect2(312, 0, 156, 206)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4myuf"]
+atlas = ExtResource("29_vo2c4")
+region = Rect2(156, 0, 156, 206)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtjw2"]
+atlas = ExtResource("29_vo2c4")
 region = Rect2(0, 0, 156, 206)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
@@ -337,20 +353,40 @@ animations = [{
 "texture": SubResource("AtlasTexture_rjdm8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rjdm8")
+"texture": SubResource("AtlasTexture_ebunw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rjdm8")
+"texture": SubResource("AtlasTexture_4dxdc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rjdm8")
+"texture": SubResource("AtlasTexture_4myuf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtjw2")
+}],
+"loop": 0,
+"name": &"weakend",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtjw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4myuf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dxdc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebunw")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rjdm8")
 }],
 "loop": 0,
-"name": &"weak",
-"speed": 1.0
+"name": &"weakstart",
+"speed": 10.0
 }]
 
 [node name="Level10" type="Node2D" unique_id=1693253945]
@@ -471,7 +507,9 @@ shape = SubResource("CapsuleShape2D_3gngh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Lich" unique_id=518341525]
 position = Vector2(1, 7)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"weak"
+animation = &"weakend"
+frame = 4
+frame_progress = 1.0
 
 [connection signal="animation_finished" from="Shield" to="Shield" method="_on_animation_finished"]
 [connection signal="animation_finished" from="Lich/AnimatedSprite2D" to="Lich" method="_on_animated_sprite_2d_animation_finished"]

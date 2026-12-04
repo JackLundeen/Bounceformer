@@ -19,8 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://svj5an7yjeb1" path="res://Images/GUI/Heart Containers/Full Heart.png" id="11_2h8qs"]
 [ext_resource type="Script" uid="uid://dj8lfq6fs2kmk" path="res://Scripts/lives.gd" id="11_rpty4"]
 [ext_resource type="Script" uid="uid://hce04g5gqa7h" path="res://Scripts/skeleton.gd" id="13_06um6"]
-[ext_resource type="Texture2D" uid="uid://cn2dsqj5ch6a3" path="res://Images/Enemies/Skeleton/skeleton_left1.png" id="14_ubfni"]
 [ext_resource type="AudioStream" uid="uid://cyi1084p0cdrb" path="res://Sounds/Hit.wav" id="15_4rcpl"]
+[ext_resource type="Texture2D" uid="uid://tq77u2ebi3sa" path="res://Images/Enemies/Skeleton/skeleton-Sheet.png" id="17_iu5qg"]
 [ext_resource type="Texture2D" uid="uid://b4jkox2i6f3q4" path="res://Images/GUI/tutorial.png" id="18_jgorv"]
 [ext_resource type="Texture2D" uid="uid://b6jmy5w7crsap" path="res://Images/GUI/tutorialBlue.png" id="18_ud1sj"]
 [ext_resource type="Texture2D" uid="uid://2a3qcssnb1nv" path="res://Images/GUI/tutorialGreen.png" id="19_q1ws5"]
@@ -146,7 +146,41 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(30, 53)
+size = Vector2(37, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa3vx"]
+atlas = ExtResource("17_iu5qg")
+region = Rect2(0, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sruox"]
+atlas = ExtResource("17_iu5qg")
+region = Rect2(36, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hygi"]
+atlas = ExtResource("17_iu5qg")
+region = Rect2(72, 0, 36, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d0u6y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa3vx")
+}],
+"loop": 0,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sruox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hygi")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(20, 1024)
@@ -367,7 +401,7 @@ volume_db = 8.748
 [node name="Skeletons" type="Node2D" parent="." unique_id=1233833294]
 
 [node name="Skeleton" type="CharacterBody2D" parent="Skeletons" unique_id=1492648590]
-position = Vector2(328, 839)
+position = Vector2(329, 833)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("13_06um6")
@@ -381,11 +415,12 @@ target_position = Vector2(-62, 39)
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton" unique_id=194637980]
-position = Vector2(-1, -1.5)
+position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_yf5fn")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton" unique_id=1226736008]
-texture = ExtResource("14_ubfni")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton" unique_id=1686238138]
+sprite_frames = SubResource("SpriteFrames_d0u6y")
+animation = &"stand"
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=817257604]
 collision_layer = 2
@@ -416,7 +451,7 @@ autoplay = "Glow"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=307877527]
 texture_filter = 1
-position = Vector2(155, 865)
+position = Vector2(144, 864)
 sprite_frames = SubResource("SpriteFrames_qvja8")
 animation = &"Grow"
 autoplay = "Grow"
@@ -434,7 +469,7 @@ position = Vector2(302, 692)
 texture = ExtResource("20_ulvkb")
 
 [node name="StandHere" type="Sprite2D" parent="." unique_id=1248725854]
-position = Vector2(181, 897)
+position = Vector2(164, 898)
 texture = ExtResource("21_fh0sh")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=878792986]
