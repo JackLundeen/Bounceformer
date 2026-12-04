@@ -40,6 +40,6 @@ volume_db = 2.737
 stream = ExtResource("7_mk7mp")
 volume_db = -2.736
 
-[connection signal="button_down" from="TextureButton" to="TextureButton" method="_on_button_down"]
 [connection signal="button_down" from="TextureButton" to="TextureButton" method="_on_button_down_win"]
+[connection signal="button_down" from="TextureButton" to="TextureButton" method="_on_button_down"]
 [connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_pressed"]
