@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0pbet2jtig3h"
-path="res://.godot/imported/Lich weak TEMP.png-e3b4ae2cdbd981ffd6e0a26dd7a85673.ctex"
+uid="uid://dhjsl3w7gnps6"
+path="res://.godot/imported/Background2.png-525df770e462e599bfd9ccbd34bbfee2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/Enemies/Lich/Lich weak TEMP.png"
-dest_files=["res://.godot/imported/Lich weak TEMP.png-e3b4ae2cdbd981ffd6e0a26dd7a85673.ctex"]
+source_file="res://Images/Backgrounds/Background2.png"
+dest_files=["res://.godot/imported/Background2.png-525df770e462e599bfd9ccbd34bbfee2.ctex"]
 
 [params]
 

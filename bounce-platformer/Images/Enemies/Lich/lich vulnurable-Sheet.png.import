@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn2dsqj5ch6a3"
-path="res://.godot/imported/skeleton_left1.png-aec4f5c1ab8251903b76e2061257ae14.ctex"
+uid="uid://bbbinwqxkj3qi"
+path="res://.godot/imported/lich vulnurable-Sheet.png-663dda16d6a0fb1cf2a1cfc8107ad0e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/Enemies/Skeleton/skeleton_left1.png"
-dest_files=["res://.godot/imported/skeleton_left1.png-aec4f5c1ab8251903b76e2061257ae14.ctex"]
+source_file="res://Images/Enemies/Lich/lich vulnurable-Sheet.png"
+dest_files=["res://.godot/imported/lich vulnurable-Sheet.png-663dda16d6a0fb1cf2a1cfc8107ad0e5.ctex"]
 
 [params]
 

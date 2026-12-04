@@ -10,5 +10,10 @@ func _on_pressed() -> void:
 	Main.reset()
 
 
+
 func _on_button_down() -> void:
+	button.play()
+
+
+func _on_button_down_win() -> void:
 	button.play()

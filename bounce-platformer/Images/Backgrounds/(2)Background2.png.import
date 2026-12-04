@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0pev3jwig4bi"
-path="res://.godot/imported/skeleton_right1.png-290e8f80d971fff2bc8d7b9087daf409.ctex"
+uid="uid://dsnox1233ugd8"
+path="res://.godot/imported/(2)Background2.png-770530118b721b9525f93e902bee597c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/Enemies/Skeleton/skeleton_right1.png"
-dest_files=["res://.godot/imported/skeleton_right1.png-290e8f80d971fff2bc8d7b9087daf409.ctex"]
+source_file="res://Images/Backgrounds/(2)Background2.png"
+dest_files=["res://.godot/imported/(2)Background2.png-770530118b721b9525f93e902bee597c.ctex"]
 
 [params]
 

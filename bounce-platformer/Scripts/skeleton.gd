@@ -15,10 +15,6 @@ var type = 'normal'
 @onready var sprite = $'Sprite2D'
 
 func _ready():
-	if sprite.texture == load('res://Images/Enemies/Skeleton/skeleton_left1.png'):
-		type = 'normal'
-	elif sprite.texture == load('res://Images/Enemies/Skeleton/heart_skeleton_left.png'):
-		type = 'heart'
 	global_position.x = startX
 	global_position.y = startY 
 
@@ -36,17 +32,11 @@ func _physics_process(delta):
 	
 	if player.global_position.x < global_position.x: 
 		speed = -SPEED
-		if type == 'normal':
-			sprite.texture = load('res://Images/Enemies/Skeleton/skeleton_left1.png')
-		elif type == 'heart':
-			sprite.texture = load('res://Images/Enemies/Skeleton/heart_skeleton_left.png')
+		sprite.flip_h = false
 
 	else:
 		speed = SPEED
-		if type == 'normal':
-			sprite.texture = load('res://Images/Enemies/Skeleton/skeleton_right1.png')
-		elif type == 'heart':
-			sprite.texture = load('res://Images/Enemies/Skeleton/heart_skeleton_right.png')
+		sprite.flip_h = true
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -63,6 +53,11 @@ func _physics_process(delta):
 	else:
 		if RayL.get_collider() != map:
 			speed = 0
+			
+	if speed != 0 :
+		sprite.play("walk")
+	else:
+		sprite.play("stand")
 
 	global_position.x += speed
 		

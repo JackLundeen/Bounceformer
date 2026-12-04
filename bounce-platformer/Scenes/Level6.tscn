@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://x06ya18onrav"]
 
-[ext_resource type="Texture2D" uid="uid://cx0fxykayt3ny" path="res://Images/Backgrounds/(1)Background2.png" id="1_lv0ua"]
+[ext_resource type="Texture2D" uid="uid://mpxhat8vde84" path="res://Images/Backgrounds/Background1.png" id="1_q0d8r"]
 [ext_resource type="Script" uid="uid://08tbuywv8knb" path="res://Scripts/Player.gd" id="2_2fq2u"]
 [ext_resource type="Texture2D" uid="uid://cnyl13n5u5t40" path="res://Images/GUI/shield.png" id="2_lv0ua"]
 [ext_resource type="Script" uid="uid://cq56qcegmdeca" path="res://Scripts/Block.gd" id="3_q0d8r"]
 [ext_resource type="Script" uid="uid://u78mrscjyi7h" path="res://Scripts/Gun.gd" id="4_fdpi5"]
 [ext_resource type="Script" uid="uid://hce04g5gqa7h" path="res://Scripts/skeleton.gd" id="5_q8p40"]
-[ext_resource type="Texture2D" uid="uid://cn2dsqj5ch6a3" path="res://Images/Enemies/Skeleton/skeleton_left1.png" id="6_o2gfh"]
+[ext_resource type="Texture2D" uid="uid://tq77u2ebi3sa" path="res://Images/Enemies/Skeleton/skeleton-Sheet.png" id="5_rq5oa"]
 [ext_resource type="Texture2D" uid="uid://dd35nf55cyg1l" path="res://Images/Tiles/base_tile.png" id="7_7jcyv"]
 [ext_resource type="Texture2D" uid="uid://bxnr4d25dqkur" path="res://Images/Tiles/base_tile_stairs.png" id="8_fshg6"]
 [ext_resource type="Texture2D" uid="uid://b1gq2uak0ske1" path="res://Images/Tiles/cracked_tile.png" id="9_t05qe"]
@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://bf46ji15ksi0v" path="res://Images/Misc/Block.png" id="19_t05qe"]
 [ext_resource type="Script" uid="uid://cho51j1r5c8lx" path="res://Scripts/blockring.gd" id="20_lv0ua"]
 [ext_resource type="Script" uid="uid://mnkvt0syvjhl" path="res://Scripts/block_ring_collision.gd" id="21_q0d8r"]
+[ext_resource type="AudioStream" uid="uid://dpvnkwfjbsuw3" path="res://Sounds/Block.wav" id="25_us3bw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvja8"]
 atlas = ExtResource("2_lv0ua")
@@ -64,8 +65,42 @@ animations = [{
 "speed": 1.3
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffujx"]
-size = Vector2(30, 53)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_whw4m"]
+size = Vector2(37, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa3vx"]
+atlas = ExtResource("5_rq5oa")
+region = Rect2(0, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sruox"]
+atlas = ExtResource("5_rq5oa")
+region = Rect2(36, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hygi"]
+atlas = ExtResource("5_rq5oa")
+region = Rect2(72, 0, 36, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rgnui"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa3vx")
+}],
+"loop": 0,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sruox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hygi")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5aunm"]
 texture = ExtResource("7_7jcyv")
@@ -163,7 +198,7 @@ height = 76.0
 [node name="Background" type="Sprite2D" parent="." unique_id=2068175037]
 position = Vector2(512.75, 515.26666)
 scale = Vector2(4.0333333, 4.0333333)
-texture = ExtResource("1_lv0ua")
+texture = ExtResource("1_q0d8r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1081971171]
 position = Vector2(510.75, 510.5)
@@ -194,15 +229,16 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton" unique_id=1055764240]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton" unique_id=50464137]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton" unique_id=127526467]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton" unique_id=1235335834]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton2" type="CharacterBody2D" parent="Skeletons" unique_id=86205782]
-position = Vector2(412, 917)
+position = Vector2(413, 914)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_q8p40")
@@ -215,12 +251,13 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton2" unique_id=1339243552]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton2" unique_id=1362441873]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton2" unique_id=176505281]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton2" unique_id=1559743902]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton3" type="CharacterBody2D" parent="Skeletons" unique_id=1533549101]
 position = Vector2(834, 947)
@@ -236,15 +273,16 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton3" unique_id=1483774865]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton3" unique_id=29793784]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton3" unique_id=2045208077]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton3" unique_id=264854893]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton4" type="CharacterBody2D" parent="Skeletons" unique_id=1041598500]
-position = Vector2(589, 918)
+position = Vector2(584, 912)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_q8p40")
@@ -257,12 +295,13 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton4" unique_id=212307395]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton4" unique_id=1504225575]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton4" unique_id=167725449]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton4" unique_id=1529469537]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton5" type="CharacterBody2D" parent="Skeletons" unique_id=1012245619]
 position = Vector2(740, 947)
@@ -278,15 +317,16 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton5" unique_id=2169397]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton5" unique_id=2019656531]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton5" unique_id=1630827351]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton5" unique_id=48249629]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton6" type="CharacterBody2D" parent="Skeletons" unique_id=1424496250]
-position = Vector2(874, 948)
+position = Vector2(874, 945)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_q8p40")
@@ -299,15 +339,16 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton6" unique_id=1557725572]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton6" unique_id=302938862]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton6" unique_id=270994892]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton6" unique_id=2235851]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton7" type="CharacterBody2D" parent="Skeletons" unique_id=1665576226]
-position = Vector2(930, 948)
+position = Vector2(930, 946)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_q8p40")
@@ -320,15 +361,16 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton7" unique_id=158058060]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton7" unique_id=1260672891]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton7" unique_id=2117067228]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton7" unique_id=676951057]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton8" type="CharacterBody2D" parent="Skeletons" unique_id=1992311603]
-position = Vector2(227, 869)
+position = Vector2(228, 866)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_q8p40")
@@ -341,12 +383,13 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton8" unique_id=1616967825]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton8" unique_id=691528847]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton8" unique_id=1825103651]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton8" unique_id=535563041]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton9" type="CharacterBody2D" parent="Skeletons" unique_id=669159276]
 position = Vector2(676, 818)
@@ -362,15 +405,16 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton9" unique_id=2125560287]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton9" unique_id=1955232177]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton9" unique_id=398122504]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton9" unique_id=131115819]
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="Skeleton10" type="CharacterBody2D" parent="Skeletons" unique_id=1943462157]
-position = Vector2(330, 790)
+position = Vector2(328, 784)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("5_q8p40")
@@ -383,12 +427,14 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton10" unique_id=661040135]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeletons/Skeleton10" unique_id=954845179]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_whw4m")
 
-[node name="Sprite2D" type="Sprite2D" parent="Skeletons/Skeleton10" unique_id=1415692816]
-texture = ExtResource("6_o2gfh")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Skeletons/Skeleton10" unique_id=766181275]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_rgnui")
+animation = &"stand"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1921770121]
 tile_map_data = PackedByteArray("AAAAADYAAAAAAAAAAAAAADcAAAAAAAEAAAABADYAAAABAAAAAAABADcAAAABAAEAAAACADYAAAAAAAAAAAACADcAAAAAAAEAAAADADYAAAABAAAAAAADADcAAAABAAEAAAACAEAAAAAAAAAAAAACAEEAAAAAAAEAAAADAEAAAAABAAAAAAADAEEAAAABAAEAAAACAD4AAgAAAAEAAAACAD8AAAAAAAEAAAADAD4AAgABAAEAAAADAD8AAAABAAEAAAACADwAAAAAAAAAAAACAD0AAgAAAAAAAAADADwAAAABAAAAAAADAD0AAgABAAAAAAACADoAAgABAAEAAAACADsAAAAAAAEAAAADADoAAAABAAAAAAADADsAAAABAAEAAAACADgAAAABAAAAAAACADkAAgABAAAAAAADADgAAAABAAAAAAADADkAAAABAAEAAAAAADgAAAAAAAAAAAAAADkAAAAAAAEAAAABADgAAAAAAAAAAAABADkAAgAAAAAAAAAAADoAAAAAAAAAAAAAADsAAAAAAAEAAAABADoAAgAAAAEAAAABADsAAAABAAEAAAAAADwAAAAAAAAAAAAAAD0AAAAAAAEAAAABADwAAAABAAAAAAABAD0AAAABAAEAAAAAAD4AAAAAAAAAAAAAAD8AAAAAAAEAAAABAD4AAAABAAAAAAABAD8AAAABAAEAAAAAAEAAAAAAAAAAAAAAAEEAAAAAAAEAAAABAEAAAAABAAAAAAABAEEAAAABAAEAAAA/AD8AAAAAAAEAAAA/AEAAAAAAAAAAAABAAD8AAAABAAEAAABAAEAAAAABAAAAAAA9AD8AAAAAAAEAAAA9AEAAAAAAAAAAAAA+AD8AAAABAAEAAAA+AEAAAAABAAAAAAA7AD8AAAAAAAEAAAA7AEAAAAAAAAAAAAA8AD8AAAABAAEAAAA8AEAAAAABAAAAAAA5AD8AAAAAAAEAAAA5AEAAAAAAAAAAAAA6AD8AAAABAAEAAAA6AEAAAAABAAAAAAA3AD8AAAAAAAEAAAA3AEAAAAAAAAAAAAA4AD8AAAABAAEAAAA4AEAAAAABAAAAAAA1AD8ABAABAAEAAAA1AEAAAAAAAAAAAAA2AD8AAAABAAEAAAA2AEAAAAABAAAAAAAzAD8AAAAAAAEAAAAzAEAAAAAAAAAAAAA0AD8ABAAAAAEAAAA0AEAAAAABAAAAAAAxAD8AAAAAAAEAAAAxAEAAAAAAAAAAAAAyAD8AAAABAAEAAAAyAEAAAAABAAAAAAAvAD8AAAAAAAEAAAAvAEAAAAAAAAAAAAAwAD8AAAABAAEAAAAwAEAAAAABAAAAAAAtAD8ABAAAAAEAAAAtAEAAAAAAAAAAAAAuAD8ABAABAAEAAAAuAEAAAAABAAAAAAArAD8AAgAAAAEAAAArAEAAAAAAAAAAAAAsAD8AAgABAAEAAAAsAEAAAAABAAAAAAApAD8AAAAAAAEAAAApAEAAAAAAAAAAAAAqAD8AAAABAAEAAAAqAEAAAAABAAAAAAAnAD8AAAAAAAEAAAAnAEAAAAAAAAAAAAAoAD8AAAABAAEAAAAoAEAAAAABAAAAAAAlAD8AAAAAAAEAAAAlAEAAAAAAAAAAAAAmAD8AAAABAAEAAAAmAEAAAAABAAAAAAAjAD8AAAAAAAEAAAAjAEAAAAAAAAAAAAAkAD8AAAABAAEAAAAkAEAAAAABAAAAAAAiAD8AAAABAAEAAAAiAEAAAAABAAAAAAAiAEEAAAABAAEAAAAjAEEAAAAAAAEAAAAkAEEAAAABAAEAAAAlAEEAAAAAAAEAAAAmAEEAAAABAAEAAAAnAEEAAAAAAAEAAAAoAEEAAAABAAEAAAApAEEAAAAAAAEAAAAqAEEAAAABAAEAAAArAEEAAAAAAAEAAAAsAEEAAAABAAEAAAAtAEEAAAAAAAEAAAAuAEEAAAABAAEAAAAvAEEAAAAAAAEAAAAwAEEAAAABAAEAAAAxAEEAAAAAAAEAAAAyAEEAAAABAAEAAAAzAEEAAAAAAAEAAAA0AEEAAAABAAEAAAA1AEEAAAAAAAEAAAA2AEEAAAABAAEAAAA3AEEAAAAAAAEAAAA4AEEAAAABAAEAAAA5AEEAAAAAAAEAAAA6AEEAAAABAAEAAAA7AEEAAAAAAAEAAAA8AEEAAAABAAEAAAA9AEEAAAAAAAEAAAA+AEEAAAABAAEAAAA/AEEAAAAAAAEAAABAAEEAAAABAAEAAAA/AD4AAAAAAAAAAABAAD4AAAABAAAAAAA9AD4AAgAAAAEAAAA+AD4AAgABAAEAAAA7AD4AAAAAAAAAAAA8AD4AAAABAAAAAAA5AD4AAAAAAAAAAAA6AD4AAAABAAAAAAA3AD4AAAAAAAAAAAA4AD4AAAABAAAAAAA1AD4ABAABAAAAAAA2AD4AAAABAAAAAAAzAD4AAAAAAAAAAAA0AD4ABAAAAAAAAAAxAD4AAAAAAAAAAAAyAD4AAAABAAAAAAAvAD4AAAAAAAAAAAAwAD4AAAABAAAAAAAtAD4ABAAAAAAAAAAuAD4ABAABAAAAAAArAD4AAgAAAAAAAAAsAD4AAgABAAAAAAApAD4AAAAAAAAAAAAqAD4AAAABAAAAAAAnAD4AAAAAAAAAAAAoAD4AAAABAAAAAAAlAD4AAAAAAAAAAAAmAD4AAAABAAAAAAAjAD4AAAAAAAAAAAAkAD4AAAABAAAAAAAiAD4AAAABAAAAAAAiADwAAAAAAAAAAAAiAD0AAAAAAAEAAAAjADwAAgAAAAEAAAAjAD0AAAABAAEAAAAkADwAAgABAAEAAAAkAD0AAAAAAAEAAAAlADwAAAABAAEAAAAlAD0AAAABAAEAAAAmADwAAAAAAAAAAAAmAD0AAAAAAAEAAAAnADwAAAABAAAAAAAnAD0AAAABAAEAAAAoAD0AAAAAAAEAAAApAD0AAAABAAEAAAAqAD0AAAAAAAEAAAArAD0AAAABAAEAAAAsAD0AAAAAAAEAAAAtAD0AAAABAAEAAAAuAD0AAAAAAAEAAAAvAD0AAAABAAEAAAAwAD0AAAAAAAEAAAAxAD0AAAABAAEAAAAyAD0AAAAAAAEAAAAzAD0AAAABAAEAAAA0AD0AAAAAAAEAAAA1AD0AAAABAAEAAAA2AD0AAAAAAAEAAAA3AD0AAAABAAEAAAA4AD0AAAAAAAEAAAA5AD0AAAABAAEAAAA6AD0AAAAAAAEAAAA7AD0AAAABAAEAAAA8AD0AAAAAAAEAAAA9AD0AAgAAAAAAAAA+AD0AAgABAAAAAAA/AD0AAAABAAEAAABAAD0AAAAAAAEAAABBAD0AAAABAAEAAAAmADsAAAAAAAEAAAAnADsAAAABAAEAAAAkADsAAgABAAAAAAAlADsAAAABAAEAAAAiADsAAAAAAAEAAAAjADsAAgAAAAAAAAD//zYAAAABAAAAAAD//zcAAAABAAEAAAD//zgAAAABAAAAAAD//zkAAAABAAEAAAD//zoAAAABAAAAAAD//zsAAAABAAEAAAD//zwAAAABAAAAAAD//z0AAAABAAEAAAD//z4AAAABAAAAAAD//z8AAAABAAEAAAD//0AAAAABAAAAAAD//0EAAAABAAEAAAD//zQAAAABAAAAAAD//zUAAAABAAEAAAD//zIAAAABAAAAAAD//zMAAAABAAEAAAD//zAAAAABAAAAAAD//zEAAAABAAEAAAD//y4AAAABAAAAAAD//y8AAAABAAEAAAAIADYAAAAAAAAAAAAIADcAAAAAAAEAAAAJADYAAAABAAAAAAAJADcAAAABAAEAAAAIADgAAAAAAAAAAAAIADkAAAAAAAEAAAAJADgAAAABAAAAAAAJADkAAAABAAEAAAAIADoAAAAAAAAAAAAIADsAAAAAAAEAAAAJADoAAAABAAAAAAAJADsAAAABAAEAAAAIADwAAAAAAAAAAAAIAD0AAAAAAAEAAAAJADwAAAABAAAAAAAJAD0AAAABAAEAAAAIAD4AAAAAAAAAAAAIAD8AAAAAAAEAAAAJAD4AAAABAAAAAAAJAD8AAAABAAEAAAAIAEAAAAAAAAAAAAAIAEEAAAAAAAEAAAAJAEAAAAABAAAAAAAJAEEAAAABAAEAAAAKAEAAAAAAAAAAAAAKAEEAAAAAAAEAAAALAEAAAAABAAAAAAALAEEAAAABAAEAAAAMAEAAAAAAAAAAAAAMAEEAAAAAAAEAAAANAEAAAAABAAAAAAANAEEAAAABAAEAAAAOAEAAAAAAAAAAAAAOAEEAAAAAAAEAAAAPAEAAAAABAAAAAAAPAEEAAAABAAEAAAAQAEAAAAAAAAAAAAAQAEEAAAAAAAEAAAARAEAAAAABAAAAAAARAEEAAAABAAEAAAASAEAAAAAAAAAAAAASAEEAAAAAAAEAAAATAEAAAAABAAAAAAATAEEAAAABAAEAAAAUAEAAAAAAAAAAAAAUAEEAAAAAAAEAAAAVAEAAAAABAAAAAAAVAEEAAAABAAEAAAAWAEAAAAAAAAAAAAAWAEEAAAAAAAEAAAAXAEAAAAABAAAAAAAXAEEAAAABAAEAAAAWAD4AAAAAAAAAAAAWAD8AAAAAAAEAAAAXAD4AAAABAAAAAAAXAD8AAAABAAEAAAAWADwAAAAAAAAAAAAWAD0AAAAAAAEAAAAXADwAAAABAAAAAAAXAD0AAAABAAEAAAAUADwAAAAAAAAAAAAUAD0AAAAAAAEAAAAVADwAAAABAAAAAAAVAD0AAAABAAEAAAAUADsAAAAAAAEAAAAVADsAAAABAAEAAAAWADsAAAAAAAEAAAAXADsAAAABAAEAAAAKADYAAAAAAAAAAAAKADcAAAAAAAEAAAALADYAAAABAAAAAAALADcAAAABAAEAAAAMADgAAAAAAAAAAAAMADkAAAAAAAEAAAANADgAAAABAAAAAAANADkAAAABAAEAAAAKADgAAAAAAAAAAAAKADkAAAAAAAEAAAALADgAAAABAAAAAAALADkAAAABAAEAAAAMADoAAAAAAAAAAAAMADsAAAAAAAEAAAANADoAAAABAAAAAAANADsAAAABAAEAAAAOADoAAAAAAAAAAAAOADsAAAAAAAEAAAAPADoAAAABAAAAAAAPADsAAAABAAEAAAAOADgAAAAAAAAAAAAOADkAAAAAAAEAAAAPADgAAAABAAAAAAAPADkAAAABAAEAAAASADsAAAAAAAEAAAATADsAAAABAAEAAAAQADsAAAAAAAEAAAARADsAAAABAAEAAAAQADwAAAAAAAAAAAAQAD0AAAAAAAEAAAARADwAAAABAAAAAAARAD0AAAABAAEAAAAOADwAAAAAAAAAAAAOAD0AAAAAAAEAAAAPADwAAAABAAAAAAAPAD0AAAABAAEAAAAMADwAAAAAAAAAAAAMAD0AAAAAAAEAAAANADwAAAABAAAAAAANAD0AAAABAAEAAAAKADwAAAAAAAAAAAAKAD0AAAAAAAEAAAALADwAAAABAAAAAAALAD0AAAABAAEAAAAKADoAAAAAAAAAAAAKADsAAAAAAAEAAAALADoAAAABAAAAAAALADsAAAABAAEAAAAOAD4AAAAAAAAAAAAOAD8AAAAAAAEAAAAPAD4AAAABAAAAAAAPAD8AAAABAAEAAAASADwAAAAAAAAAAAASAD0AAAAAAAEAAAATADwAAAABAAAAAAATAD0AAAABAAEAAAASAD4AAAAAAAAAAAASAD8AAAAAAAEAAAATAD4AAAABAAAAAAATAD8AAAABAAEAAAAQAD4AAAAAAAAAAAAQAD8AAAAAAAEAAAARAD4AAAABAAAAAAARAD8AAAABAAEAAAAMAD4AAAAAAAAAAAAMAD8AAAAAAAEAAAANAD4AAAABAAAAAAANAD8AAAABAAEAAAAUAD4AAAAAAAAAAAAUAD8AAAAAAAEAAAAVAD4AAAABAAAAAAAVAD8AAAABAAEAAAAKAD4AAAAAAAAAAAAKAD8AAAAAAAEAAAALAD4AAAABAAAAAAALAD8AAAABAAEAAAAaADsAAAAAAAEAAAAbADsAAAABAAEAAAAcADsAAAAAAAEAAAAdADsAAAABAAEAAAAcADwAAAAAAAAAAAAcAD0AAAAAAAEAAAAdADwAAAABAAAAAAAdAD0AAAABAAEAAAAcAD4AAAAAAAAAAAAcAD8AAAAAAAEAAAAdAD4AAAABAAAAAAAdAD8AAAABAAEAAAAaADwAAAAAAAAAAAAaAD0AAAAAAAEAAAAbADwAAAABAAAAAAAbAD0AAAABAAEAAAAaAD4AAAAAAAAAAAAaAD8AAAAAAAEAAAAbAD4AAAABAAAAAAAbAD8AAAABAAEAAAAcAEAAAAAAAAAAAAAcAEEAAAAAAAEAAAAdAEAAAAABAAAAAAAdAEEAAAABAAEAAAAaAEAAAAAAAAAAAAAaAEEAAAAAAAEAAAAbAEAAAAABAAAAAAAbAEEAAAABAAEAAAAYAEAAAAAAAAAAAAAYAEEAAAAAAAEAAAAZAEAAAAABAAAAAAAZAEEAAAABAAEAAAAYAD4AAAAAAAAAAAAYAD8AAAAAAAEAAAAZAD4AAAABAAAAAAAZAD8AAAABAAEAAAAYADsAAAAAAAEAAAAZADsAAAABAAEAAAAYADwAAAAAAAAAAAAYAD0AAAAAAAEAAAAZADwAAAABAAAAAAAZAD0AAAABAAEAAAAEADYAAAAAAAAAAAAEADcAAAAAAAEAAAAFADYAAAABAAAAAAAFADcAAAABAAEAAAAGADYAAAAAAAAAAAAGADcAAAAAAAEAAAAHADYAAAABAAAAAAAHADcAAAABAAEAAAAGADgAAAAAAAAAAAAGADkAAAAAAAEAAAAHADgAAAABAAAAAAAHADkAAAABAAEAAAAGADoAAAAAAAAAAAAGADsAAAAAAAEAAAAHADoAAAABAAAAAAAHADsAAAABAAEAAAAGADwAAAAAAAAAAAAGAD0AAAAAAAEAAAAHADwAAAABAAAAAAAHAD0AAAABAAEAAAAGAD4AAAAAAAAAAAAGAD8AAAAAAAEAAAAHAD4AAAABAAAAAAAHAD8AAAABAAEAAAAGAEAAAAAAAAAAAAAGAEEAAAAAAAEAAAAHAEAAAAABAAAAAAAHAEEAAAABAAEAAAAEAEAAAAAAAAAAAAAEAEEAAAAAAAEAAAAFAEAAAAABAAAAAAAFAEEAAAABAAEAAAAEAD4AAAAAAAAAAAAEAD8AAAAAAAEAAAAFAD4AAAABAAAAAAAFAD8AAAABAAEAAAAEADwAAAAAAAAAAAAEAD0AAAAAAAEAAAAFADwAAAABAAAAAAAFAD0AAAABAAEAAAAEADoAAAAAAAAAAAAEADsAAAAAAAEAAAAFADoAAAABAAAAAAAFADsAAAABAAEAAAAEADgAAAAAAAAAAAAEADkAAAAAAAEAAAAFADgAAAABAAAAAAAFADkAAAABAAEAAAAzACgAAQAAAAAAAAAQADYAAAAAAAEAAAAQADcAAAAAAAAAAAARADYAAAABAAEAAAARADcAAAABAAAAAAAQADQAAAAAAAEAAAAQADUAAAAAAAAAAAARADQAAAABAAEAAAARADUAAAABAAAAAAAQADgAAAAAAAEAAAAQADkAAAAAAAAAAAARADgAAAABAAEAAAARADkAAAABAAAAAAAQADoAAAAAAAEAAAARADoAAAABAAEAAAAQADMAAAAAAAAAAAARADMAAAABAAAAAAASADMAAAAAAAAAAAASADQAAAAAAAEAAAATADMAAAABAAAAAAATADQAAAABAAEAAAAUADMAAAAAAAAAAAAUADQAAAAAAAEAAAAVADMAAAABAAAAAAAVADQAAAABAAEAAAAWADMAAAAAAAAAAAAWADQAAAAAAAEAAAAXADMAAAABAAAAAAAXADQAAAABAAEAAAAmADkAAAAAAAAAAAAmADoAAAAAAAEAAAAnADkAAAABAAAAAAAnADoAAAABAAEAAAAmADcAAAAAAAAAAAAmADgAAAAAAAEAAAAnADcAAAABAAAAAAAnADgAAAABAAEAAAAmADUAAAAAAAAAAAAmADYAAAAAAAEAAAAnADUAAAABAAAAAAAnADYAAAABAAEAAAAoADUAAAAAAAAAAAAoADYAAAAAAAEAAAApADUAAAABAAAAAAApADYAAAABAAEAAAAqADUAAAAAAAAAAAAqADYAAAAAAAEAAAArADUAAAABAAAAAAArADYAAAABAAEAAAAsADUAAAAAAAAAAAAsADYAAAAAAAEAAAAtADUAAAABAAAAAAAtADYAAAABAAEAAAAuADUAAAAAAAAAAAAuADYAAAAAAAEAAAAvADUAAAABAAAAAAAvADYAAAABAAEAAAAwADUAAAAAAAAAAAAwADYAAAAAAAEAAAAxADUAAAABAAAAAAAxADYAAAABAAEAAAAwADcAAAAAAAAAAAAwADgAAAAAAAEAAAAxADcAAAABAAAAAAAxADgAAAABAAEAAAAuADcAAAAAAAAAAAAuADgAAAAAAAEAAAAvADcAAAABAAAAAAAvADgAAAABAAEAAAAsADcAAAAAAAAAAAAsADgAAAAAAAEAAAAtADcAAAABAAAAAAAtADgAAAABAAEAAAAqADcAAAAAAAAAAAAqADgAAAAAAAEAAAArADcAAAABAAAAAAArADgAAAABAAEAAAAoADcAAAAAAAAAAAAoADgAAAAAAAEAAAApADcAAAABAAAAAAApADgAAAABAAEAAAA=")
@@ -468,5 +514,8 @@ script = ExtResource("20_lv0ua")
 [node name="block ring Collision" type="CollisionShape2D" parent="Block" unique_id=1712261822]
 shape = SubResource("CapsuleShape2D_us3bw")
 script = ExtResource("21_q0d8r")
+
+[node name="blocksound" type="AudioStreamPlayer2D" parent="Block" unique_id=1176577812]
+stream = ExtResource("25_us3bw")
 
 [connection signal="animation_finished" from="Shield" to="Shield" method="_on_animation_finished"]

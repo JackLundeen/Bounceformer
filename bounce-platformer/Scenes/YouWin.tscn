@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjn84my0gyurs"]
 
-[ext_resource type="Texture2D" uid="uid://h815y8mkvec8" path="res://Images/Backgrounds/(1)Background3.png" id="1_wpycq"]
+[ext_resource type="Texture2D" uid="uid://mpxhat8vde84" path="res://Images/Backgrounds/Background1.png" id="1_75fnr"]
 [ext_resource type="Texture2D" uid="uid://hw7sgqgmny2i" path="res://Images/GUI/GameWon.png" id="2_3pahf"]
 [ext_resource type="Texture2D" uid="uid://uiunmqrcjf8o" path="res://Images/GUI/Menu Button/Menu_button.png" id="3_wpycq"]
 [ext_resource type="Texture2D" uid="uid://c6u5rieth7g8w" path="res://Images/GUI/Menu Button/Menu_button_pressed.png" id="4_3pahf"]
@@ -15,7 +15,7 @@ anchors_preset = 0
 [node name="Background5" type="Sprite2D" parent="." unique_id=281417271]
 position = Vector2(513, 512)
 scale = Vector2(4.029412, 4.0078125)
-texture = ExtResource("1_wpycq")
+texture = ExtResource("1_75fnr")
 
 [node name="GameWon" type="Sprite2D" parent="." unique_id=1378337520]
 position = Vector2(567.00006, 433)
@@ -40,5 +40,6 @@ volume_db = 2.737
 stream = ExtResource("7_mk7mp")
 volume_db = -2.736
 
+[connection signal="button_down" from="TextureButton" to="TextureButton" method="_on_button_down_win"]
 [connection signal="button_down" from="TextureButton" to="TextureButton" method="_on_button_down"]
 [connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_pressed"]

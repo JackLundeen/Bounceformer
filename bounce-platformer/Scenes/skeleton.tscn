@@ -1,14 +1,48 @@
 [gd_scene format=3 uid="uid://b8d4me1hy7uxd"]
 
 [ext_resource type="Script" uid="uid://d14souha8kfa5" path="res://Scripts/skeletonB.gd" id="1_81u3t"]
-[ext_resource type="Texture2D" uid="uid://cn2dsqj5ch6a3" path="res://Images/Enemies/Skeleton/skeleton_left1.png" id="2_vd5x3"]
+[ext_resource type="Texture2D" uid="uid://tq77u2ebi3sa" path="res://Images/Enemies/Skeleton/skeleton-Sheet.png" id="2_v8sxu"]
 [ext_resource type="Script" uid="uid://cnh8smulfyyvy" path="res://Scripts/bomb.gd" id="3_pegji"]
 [ext_resource type="Texture2D" uid="uid://drqdg2rgdhhic" path="res://Images/Misc/Explosion.png" id="4_5abox"]
 [ext_resource type="AudioStream" uid="uid://ck58dv8estfb8" path="res://Sounds/explosion.wav" id="5_v8sxu"]
 [ext_resource type="AudioStream" uid="uid://c453h3ib3pxfi" path="res://Sounds/Summon.wav" id="6_ks230"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffujx"]
-size = Vector2(30, 53)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ks230"]
+size = Vector2(37, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa3vx"]
+atlas = ExtResource("2_v8sxu")
+region = Rect2(0, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sruox"]
+atlas = ExtResource("2_v8sxu")
+region = Rect2(36, 0, 36, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hygi"]
+atlas = ExtResource("2_v8sxu")
+region = Rect2(72, 0, 36, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shq1q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa3vx")
+}],
+"loop": 0,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sruox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hygi")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 38.0
@@ -130,12 +164,14 @@ position = Vector2(-1, -1)
 target_position = Vector2(-62, 39)
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=856664902]
-position = Vector2(-1, -1.5)
-shape = SubResource("RectangleShape2D_ffujx")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1106309381]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ks230")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1382174704]
-texture = ExtResource("2_vd5x3")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=888173423]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_shq1q")
+animation = &"stand"
 
 [node name="bomb" type="CollisionShape2D" parent="." unique_id=1605617713]
 shape = SubResource("CircleShape2D_yf5fn")
