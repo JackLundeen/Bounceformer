@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dl0881btkk8d6" path="res://Images/Backgrounds/(1)Boss room.png" id="1_s2c3o"]
 [ext_resource type="Script" uid="uid://d0qkpcucxeb5u" path="res://Scripts/Play_button_pressed.gd" id="1_uubjt"]
 [ext_resource type="Texture2D" uid="uid://rbf64m0fm2dy" path="res://Images/GUI/Play Button/play_button_pressed.png" id="3_s2c3o"]
-[ext_resource type="Texture2D" uid="uid://bpj8phkpwxjuh" path="res://Images/GUI/Credits Button/Credits_Button.png" id="5_idohh"]
-[ext_resource type="Texture2D" uid="uid://rmbkafi8kbw8" path="res://Images/GUI/Credits Button/Credits_Button_pressed.png" id="6_wfhf6"]
+[ext_resource type="AudioStream" uid="uid://dqr7ydhwajqgf" path="res://Sounds/Button.wav" id="5_idohh"]
+[ext_resource type="Texture2D" uid="uid://ciefil7x1ple0" path="res://Images/GUI/thumbnail.png" id="7_wfhf6"]
 
 [node name="Menu" type="Control" unique_id=1601836536]
 layout_mode = 3
@@ -22,25 +22,24 @@ texture = ExtResource("1_s2c3o")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1590347015]
 layout_mode = 0
-offset_left = 266.0
-offset_top = 526.0
-offset_right = 763.0
-offset_bottom = 776.0
+offset_left = 271.0
+offset_top = 766.0
+offset_right = 768.0
+offset_bottom = 1016.0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("1_6pedr")
 texture_pressed = ExtResource("3_s2c3o")
 stretch_mode = 0
 script = ExtResource("1_uubjt")
 
-[node name="TextureButton2" type="TextureButton" parent="." unique_id=1661985981]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 782.0
-offset_right = 909.0
-offset_bottom = 1017.0
-texture_normal = ExtResource("5_idohh")
-texture_pressed = ExtResource("6_wfhf6")
-stretch_mode = 0
+[node name="button" type="AudioStreamPlayer2D" parent="TextureButton" unique_id=170145528]
+stream = ExtResource("5_idohh")
+volume_db = 2.737
+
+[node name="Thumbnail" type="Sprite2D" parent="." unique_id=1524023882]
+position = Vector2(513, 311)
+scale = Vector2(1.6174445, 1.5869998)
+texture = ExtResource("7_wfhf6")
 
 [connection signal="button_down" from="TextureButton" to="TextureButton" method="_on_button_down"]
 [connection signal="button_up" from="TextureButton" to="TextureButton" method="_on_button_up"]

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://uiunmqrcjf8o" path="res://Images/GUI/Menu Button/Menu_button.png" id="3_wpycq"]
 [ext_resource type="Texture2D" uid="uid://c6u5rieth7g8w" path="res://Images/GUI/Menu Button/Menu_button_pressed.png" id="4_3pahf"]
 [ext_resource type="Script" uid="uid://bc2us2t1qd4ki" path="res://Scripts/Menu_button.gd" id="5_krre8"]
+[ext_resource type="AudioStream" uid="uid://dqr7ydhwajqgf" path="res://Sounds/Button.wav" id="6_75fnr"]
+[ext_resource type="AudioStream" uid="uid://g27pl6s3tmpn" path="res://Sounds/win.wav" id="7_mk7mp"]
 
 [node name="Youwin" type="Control" unique_id=1604056483]
 layout_mode = 3
@@ -16,8 +18,8 @@ scale = Vector2(4.029412, 4.0078125)
 texture = ExtResource("1_wpycq")
 
 [node name="GameWon" type="Sprite2D" parent="." unique_id=1378337520]
-position = Vector2(579, 66.00012)
-scale = Vector2(4.8137255, 4.813726)
+position = Vector2(567.00006, 433)
+scale = Vector2(14.426863, 14.426864)
 texture = ExtResource("2_3pahf")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=279601938]
@@ -30,4 +32,13 @@ texture_normal = ExtResource("3_wpycq")
 texture_pressed = ExtResource("4_3pahf")
 script = ExtResource("5_krre8")
 
+[node name="button" type="AudioStreamPlayer2D" parent="TextureButton" unique_id=148239831]
+stream = ExtResource("6_75fnr")
+volume_db = 2.737
+
+[node name="Died" type="AudioStreamPlayer2D" parent="TextureButton" unique_id=1577756276]
+stream = ExtResource("7_mk7mp")
+volume_db = -2.736
+
+[connection signal="button_down" from="TextureButton" to="TextureButton" method="_on_button_down"]
 [connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_pressed"]

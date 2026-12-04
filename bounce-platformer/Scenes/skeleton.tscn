@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://cn2dsqj5ch6a3" path="res://Images/Enemies/Skeleton/skeleton_left1.png" id="2_vd5x3"]
 [ext_resource type="Script" uid="uid://cnh8smulfyyvy" path="res://Scripts/bomb.gd" id="3_pegji"]
 [ext_resource type="Texture2D" uid="uid://drqdg2rgdhhic" path="res://Images/Misc/Explosion.png" id="4_5abox"]
+[ext_resource type="AudioStream" uid="uid://ck58dv8estfb8" path="res://Sounds/explosion.wav" id="5_v8sxu"]
+[ext_resource type="AudioStream" uid="uid://c453h3ib3pxfi" path="res://Sounds/Summon.wav" id="6_ks230"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ffujx"]
 size = Vector2(30, 53)
@@ -145,5 +147,11 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"done"
 frame = 6
 frame_progress = 1.0
+
+[node name="Explosion" type="AudioStreamPlayer2D" parent="bomb" unique_id=2119228461]
+stream = ExtResource("5_v8sxu")
+
+[node name="Summon" type="AudioStreamPlayer2D" parent="." unique_id=1093919123]
+stream = ExtResource("6_ks230")
 
 [connection signal="animation_finished" from="bomb/AnimatedSprite2D" to="bomb" method="_on_animated_sprite_2d_animation_finished"]

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://g8vvrcvqk31w" path="res://Scripts/magic_shot.gd" id="1_o3haq"]
 [ext_resource type="Texture2D" uid="uid://cfyjj5g4u3kcd" path="res://Images/Enemies/Lich/magic shot-Sheet.png" id="1_w4i7r"]
+[ext_resource type="AudioStream" uid="uid://6jc5mr7esxdn" path="res://Sounds/Bounce.wav" id="3_u1lpt"]
+[ext_resource type="AudioStream" uid="uid://b6rnu2p7ac6qd" path="res://Sounds/Magic.wav" id="4_yx24e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o3haq"]
 atlas = ExtResource("1_w4i7r")
@@ -62,3 +64,10 @@ frame_progress = 0.3962123
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=100091715]
 shape = SubResource("RectangleShape2D_o3haq")
+
+[node name="bounce" type="AudioStreamPlayer2D" parent="." unique_id=1484672982]
+stream = ExtResource("3_u1lpt")
+
+[node name="shoot" type="AudioStreamPlayer2D" parent="." unique_id=1695993812]
+stream = ExtResource("4_yx24e")
+volume_db = 2.005

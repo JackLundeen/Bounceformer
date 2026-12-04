@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://dj8lfq6fs2kmk" path="res://Scripts/lives.gd" id="13_p4yew"]
 [ext_resource type="Texture2D" uid="uid://c7wq7ia2kcv8g" path="res://Images/Knight player images/knight_bottom.png" id="14_040y1"]
 [ext_resource type="Texture2D" uid="uid://svj5an7yjeb1" path="res://Images/GUI/Heart Containers/Full Heart.png" id="14_ikm1e"]
+[ext_resource type="AudioStream" uid="uid://cyi1084p0cdrb" path="res://Sounds/Hit.wav" id="15_qn1m2"]
 [ext_resource type="Texture2D" uid="uid://c3l7bs5w3ddfn" path="res://Images/Knight player images/knight_head_right.png" id="15_u7l1f"]
 [ext_resource type="Script" uid="uid://dc1flccj5fj3r" path="res://Scripts/head.gd" id="16_7dtqy"]
 [ext_resource type="Texture2D" uid="uid://d2vj76ryhekup" path="res://Images/Knight player images/knight_gun.png" id="17_fi0mo"]
@@ -366,6 +367,10 @@ texture = ExtResource("14_ikm1e")
 [node name="Life3" type="Sprite2D" parent="Lives" unique_id=465094901]
 position = Vector2(241, 45)
 texture = ExtResource("14_ikm1e")
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="Lives" unique_id=805061709]
+stream = ExtResource("15_qn1m2")
+volume_db = 8.748
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=175261603]
 collision_layer = 2

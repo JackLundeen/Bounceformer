@@ -6,6 +6,7 @@ extends Node2D
 @onready var player = $'../Player'
 @onready var bullets = $'../Bullets'
 @onready var Skeletons = $'../Skeletons'
+@onready var hit: AudioStreamPlayer2D = $Hit
 
 var canlooselife = true
 
@@ -19,6 +20,7 @@ func _ready():
 
 func lostLife():
 	if canlooselife == true:
+		hit.play()
 		if Main.Live > 1:
 			canlooselife = false
 			player.respawn()
