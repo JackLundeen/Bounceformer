@@ -5,13 +5,13 @@ var LLives = 10
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if LLives != Lich.lives:
+	if LLives != Main.Lichlives:
 		update()
 
 
 
 func update():
-	LLives = Lich.lives
+	LLives = Main.Lichlives
 	if LLives == 1:
 		texture = preload("res://Images/GUI/Boss heath/110 heath.png")
 	elif LLives == 2:

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://1j0l4w3o2gh2"]
 
-[ext_resource type="Texture2D" uid="uid://cx0fxykayt3ny" path="res://Images/Backgrounds/(1)Background2.png" id="1_db5li"]
+[ext_resource type="Texture2D" uid="uid://brgjowqke11us" path="res://Images/Backgrounds/Background5.png" id="1_a057s"]
 [ext_resource type="Texture2D" uid="uid://cnyl13n5u5t40" path="res://Images/GUI/shield.png" id="2_db5li"]
 [ext_resource type="Script" uid="uid://08tbuywv8knb" path="res://Scripts/Player.gd" id="2_rkodj"]
 [ext_resource type="Script" uid="uid://cq56qcegmdeca" path="res://Scripts/Block.gd" id="3_a057s"]
@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://bf46ji15ksi0v" path="res://Images/Misc/Block.png" id="19_byucl"]
 [ext_resource type="Script" uid="uid://cho51j1r5c8lx" path="res://Scripts/blockring.gd" id="20_db5li"]
 [ext_resource type="Script" uid="uid://mnkvt0syvjhl" path="res://Scripts/block_ring_collision.gd" id="21_a057s"]
+[ext_resource type="AudioStream" uid="uid://dpvnkwfjbsuw3" path="res://Sounds/Block.wav" id="25_laa2w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvja8"]
 atlas = ExtResource("2_db5li")
@@ -164,7 +165,7 @@ position = Vector2(26, -5)
 [node name="Background" type="Sprite2D" parent="." unique_id=673495473]
 position = Vector2(486.75, 520.26666)
 scale = Vector2(4.0333333, 4.0333333)
-texture = ExtResource("1_db5li")
+texture = ExtResource("1_a057s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1081971171]
 position = Vector2(487, 519)
@@ -345,5 +346,8 @@ script = ExtResource("20_db5li")
 [node name="block ring Collision" type="CollisionShape2D" parent="Block" unique_id=120357848]
 shape = SubResource("CapsuleShape2D_laa2w")
 script = ExtResource("21_a057s")
+
+[node name="blocksound" type="AudioStreamPlayer2D" parent="Block" unique_id=1144377626]
+stream = ExtResource("25_laa2w")
 
 [connection signal="animation_finished" from="Shield" to="Shield" method="_on_animation_finished"]

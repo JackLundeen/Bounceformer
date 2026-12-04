@@ -10,6 +10,7 @@ var weakstartlives = 0
 var lives = 10
 
 func _physics_process(_delta: float) -> void:
+	Main.Lichlives = lives
 	dead()
 
 func _ready() -> void:
@@ -116,4 +117,5 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	
 func dead():
 	if lives <= 0:
+		Main.Lichlives = 0
 		queue_free()
