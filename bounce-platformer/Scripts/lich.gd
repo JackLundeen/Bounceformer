@@ -5,6 +5,8 @@ extends StaticBody2D
 @onready var SkeletonGroup = $'../Skeletons' 
 @onready var animations = $AnimatedSprite2D
 @onready var bullets = $'../Bullets' 
+@onready var weakstart: AudioStreamPlayer2D = $"weak start"
+@onready var weakend: AudioStreamPlayer2D = $"weak end"
 
 var weakstartlives = 0
 var lives = 10
@@ -104,16 +106,26 @@ func shoot():
 
 func startweak():
 	animations.play('weakstart')
+	weakstart.play()
 	weakstartlives = lives
 	Main.LichWeak = true
+	await get_tree().create_timer(3).timeout
+	if Main.LichWeak == true:
+		checkweak()
 
 func checkweak():
 	Main.LichWeak = false
+	weakend.play()
+	animations.play("weakend")
 
-func _on_animated_sprite_2d_animation_finished() -> void:
-	Main.LichWeak = false
+
 	
 func dead():
 	if lives <= 0:
 		Main.Lichlives = 0
 		queue_free()
+
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if Main.LichWeak == false:
+		animations.play('Idle')
