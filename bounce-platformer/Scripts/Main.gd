@@ -9,7 +9,7 @@ var LichWeak = false
 var Lichlives = 10
 
 func reset():
-	Level = 9
+	Level = 1
 	Lichlives = 10
 	Live = 3
 	blocking = false
