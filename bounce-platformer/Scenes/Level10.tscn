@@ -509,9 +509,7 @@ shape = SubResource("CapsuleShape2D_3gngh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Lich" unique_id=518341525]
 position = Vector2(1, 7)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"weakend"
-frame = 4
-frame_progress = 1.0
+animation = &"Idle"
 
 [node name="weak start" type="AudioStreamPlayer2D" parent="Lich" unique_id=1371375419]
 stream = ExtResource("30_03m26")

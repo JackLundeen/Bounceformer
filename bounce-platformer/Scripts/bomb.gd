@@ -13,7 +13,6 @@ func _ready() -> void:
 	i = get_parent()
 	
 func _physics_process(_delta: float) -> void:
-	print(exploding)
 	if exploding == false:
 		var s = 0
 		for skeleton in group.get_children():

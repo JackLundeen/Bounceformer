@@ -16,6 +16,7 @@ func _physics_process(_delta: float) -> void:
 	dead()
 
 func _ready() -> void:
+	animations.play('Idle')
 	boss()
 
 func boss():
@@ -109,7 +110,7 @@ func startweak():
 	weakstart.play()
 	weakstartlives = lives
 	Main.LichWeak = true
-	await get_tree().create_timer(3).timeout
+	await get_tree().create_timer(randi_range(5, 8)).timeout
 	if Main.LichWeak == true:
 		checkweak()
 
@@ -118,7 +119,12 @@ func checkweak():
 	weakend.play()
 	animations.play("weakend")
 
-
+func weak():
+	Main.LichWeak = false
+	weakend.play()
+	animations.play("weakend")
+	Main.Lichlives -= 1
+	lives -= 1
 	
 func dead():
 	if lives <= 0:
